@@ -4,16 +4,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class ColaboradorDTO {
-
+public class EstudianteDTO {
     private Long id;
-    private String nif;
     private String nombre;
-    private String domicilio;
+    private String apellido;
+    private String direccion;
     private String telefono;
-    private String banco;
-    private String num_cuenta;
+    private List<NotaDTO> notas;
 }

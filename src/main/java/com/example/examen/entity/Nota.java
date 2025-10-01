@@ -6,24 +6,29 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 @Builder
 @Entity
-@Table(name="TBL_PARTICIPA")
-public class Participa {
+@Table(name="TBL_NOTAS")
+public class Nota {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID")
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "PROYECTO_ID", nullable = false)
-    private Proyecto proyecto;
+    @Column(name = "CALIFICACION")
+    private BigDecimal calificacion;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "COLABORADOR_ID", nullable = false)
-    private Colaborador colaborador;
+    @JoinColumn(name = "ESTUDIANTE_ID")
+    private Estudiante estudiante;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "MATERIA_ID")
+    private Materia materia;
 }
